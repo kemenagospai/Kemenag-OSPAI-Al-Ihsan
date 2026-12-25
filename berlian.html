@@ -1,14 +1,179 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Program BERLIAN 2027 dan jadwal imam Tarawih."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#123f32"><title>BERLIAN 2027 | Kemenag OSPAI</title>
-<link rel="stylesheet" href="./assets/css/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./assets/js/supabase-config.js"></script><script src="./assets/js/supabase-client.js"></script>
-<script src="./assets/js/auth-guard.js" defer></script><script src="./assets/js/site-nav.js" defer></script><script src="./assets/js/pages.js" defer></script></head><body data-protected="true"><a class="skip-link" href="#main-content">Lewati ke konten utama</a><div class="topbar"><div class="container topbar-inner"><span>Organisasi Santri Pondok Pesantren Al-Ihsan</span><span><i class="live-dot"></i> Pusat Informasi Kementerian Keagamaan</span></div></div>
-<header class="site-header"><div class="container header-inner">
-<a class="brand" href="home.html"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span></a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Buka navigasi"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="main-navigation" aria-label="Navigasi utama">
-<a class="nav-link " href="home.html">Beranda</a>
-<div class="nav-group"><button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="profil-submenu">Profil <span>⌄</span></button><div class="dropdown-menu" id="profil-submenu"><a href="profil.html">Profil Divisi</a><a href="visi-misi.html">Visi dan Misi</a><a href="anggota.html">Anggota Divisi</a></div></div>
-<div class="nav-group"><button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="agenda-nav-submenu">Agenda Kegiatan <span>⌄</span></button><div class="dropdown-menu agenda-dropdown" id="agenda-nav-submenu"><a href="agenda.html">Kalender dan seluruh agenda</a><a href="agenda-detail.html?id=haul">Haul</a><a href="agenda-detail.html?id=nisfu-syaban">Nisfu Syaban</a><a href="agenda-detail.html?id=milad-isra-miraj">Malam Puncak Milad dan Isra Mi'raj</a><a href="berlian.html">BERLIAN</a><a href="agenda-detail.html?id=ziarah-kubro">Ziarah Kubro</a><a href="agenda-detail.html?id=istighosah">Istighosah</a></div></div>
-<a class="nav-link " href="notulensi.html">Notulensi</a><a class="nav-link " href="uang-kas.html">Uang Kas</a><a class="nav-link " href="dokumentasi.html">Dokumentasi</a><a class="nav-link " href="arsip.html">Arsip</a>
-<a class="nav-admin" href="admin.html">Dashboard Admin ↗</a><button class="nav-logout" type="button" data-logout>Keluar</button></nav></div></header><main id="main-content"><section class="page-hero berlian-hero"><div class="container"><span class="kicker light">PROGRAM UNGGULAN KEMENAG</span><h1>BERLIAN <em>2027.</em></h1><p>Pengelolaan jadwal imam Tarawih dan administrasi kegiatan BERLIAN.</p><div class="period-chip">PERIODE PELAKSANAAN <strong>10 Februari – 3 Maret 2027</strong><small>22 hari kalender</small></div></div></section><section class="page-content"><div class="container"><div class="section-heading"><span class="kicker">PENUGASAN IBADAH</span><h2>Jadwal Imam <em>Tarawih.</em></h2><p>Jadwal dibaca dari database bersama. Pengubahan tersedia bagi admin dan editor yang telah login.</p></div><div class="schedule-summary"><div><strong id="imam-filled-count">0</strong><span>Jadwal terisi</span></div><div><strong id="imam-empty-count">22</strong><span>Belum terisi</span></div><div class="schedule-actions"><button id="download-imam-csv" type="button" class="button outline small">Unduh CSV ↓</button><button id="print-imam-schedule" type="button" class="button outline small">Cetak</button><button id="save-imam-schedule" type="button" class="button primary small" hidden>Simpan jadwal ✓</button></div></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>No.</th><th>Tanggal</th><th>Hari</th><th>Nama Imam</th><th>Status</th></tr></thead><tbody id="imam-schedule-body"></tbody></table></div><p class="form-help">Nama imam belum diisi karena belum ada daftar penugasan resmi.</p></div></section><section class="page-content certificate-section"><div class="container"><article class="content-card certificate-card"><span class="certificate-icon">▤</span><div><span class="kicker">DOKUMEN PESERTA</span><h2>E-Sertifikat <em>BERLIAN.</em></h2><p>Modul unggah, pencarian penerima, dan unduh sertifikat PDF akan dikembangkan pada V1.3 menggunakan Supabase Storage dengan akses privat.</p><span class="status-pill pending">Menunggu V1.3</span></div></article></div></section></main><footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="home.html"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span></a><p>Pusat informasi dan administrasi Divisi Kementerian Keagamaan OSPAI.</p><a href="#top" class="back-top">Kembali ke atas ↑</a></div><div class="container footer-bottom">© <span data-current-year>2026</span> Kemenag OSPAI Al-Ihsan</div></footer><div class="toast" id="site-toast" role="status" aria-live="polite"></div></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Program BERLIAN 2027, jadwal imam Tarawih, dan e-sertifikat Kemenag OSPAI Al-Ihsan.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123f32">
+  <title>BERLIAN 2027 | Kemenag OSPAI</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/berlian-certificates.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabase-config.js"></script>
+  <script src="./assets/js/supabase-client.js"></script>
+  <script src="./assets/js/auth-guard.js" defer></script>
+  <script src="./assets/js/site-nav.js" defer></script>
+  <script src="./assets/js/pages.js" defer></script>
+  <script src="./assets/js/berlian-certificates.js" defer></script>
+</head>
+<body data-protected="true" id="top">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Organisasi Santri Pondok Pesantren Al-Ihsan</span>
+      <span><i class="live-dot"></i> Pusat Informasi Kementerian Keagamaan</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html">
+        <span class="brand-mark">K<span>+</span></span>
+        <span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Buka navigasi"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Navigasi utama">
+        <a class="nav-link" href="home.html">Beranda</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="profil-submenu">Profil <span>⌄</span></button>
+          <div class="dropdown-menu" id="profil-submenu">
+            <a href="profil.html">Profil Divisi</a>
+            <a href="visi-misi.html">Visi dan Misi</a>
+            <a href="anggota.html">Anggota Divisi</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="agenda-nav-submenu">Agenda Kegiatan <span>⌄</span></button>
+          <div class="dropdown-menu agenda-dropdown" id="agenda-nav-submenu">
+            <a href="agenda.html">Kalender dan seluruh agenda</a>
+            <a href="agenda-detail.html?id=haul">Haul</a>
+            <a href="agenda-detail.html?id=nisfu-syaban">Nisfu Syaban</a>
+            <a href="agenda-detail.html?id=milad-isra-miraj">Malam Puncak Milad dan Isra Mi'raj</a>
+            <a href="berlian.html">BERLIAN</a>
+            <a href="e-sertifikat.html">E-Sertifikat BERLIAN</a>
+            <a href="agenda-detail.html?id=ziarah-kubro">Ziarah Kubro</a>
+            <a href="agenda-detail.html?id=istighosah">Istighosah</a>
+          </div>
+        </div>
+        <a class="nav-link" href="notulensi.html">Notulensi</a>
+        <a class="nav-link" href="uang-kas.html">Uang Kas</a>
+        <a class="nav-link" href="dokumentasi.html">Dokumentasi</a>
+        <a class="nav-link" href="arsip.html">Arsip</a>
+        <a class="nav-admin" href="admin.html">Dashboard Admin ↗</a>
+        <button class="nav-logout" type="button" data-logout>Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero berlian-hero">
+      <div class="container">
+        <span class="kicker light">PROGRAM UNGGULAN KEMENAG</span>
+        <h1>BERLIAN <em>2027.</em></h1>
+        <p>Pengelolaan jadwal imam Tarawih dan administrasi kegiatan BERLIAN.</p>
+        <div class="period-chip">PERIODE PELAKSANAAN <strong>10 Februari – 3 Maret 2027</strong><small>22 hari kalender</small></div>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">PENUGASAN IBADAH</span>
+          <h2>Jadwal Imam <em>Tarawih.</em></h2>
+          <p>Jadwal dibaca dari database bersama. Pengubahan tersedia bagi admin dan editor yang telah login.</p>
+        </div>
+        <div class="schedule-summary">
+          <div><strong id="imam-filled-count">0</strong><span>Jadwal terisi</span></div>
+          <div><strong id="imam-empty-count">22</strong><span>Belum terisi</span></div>
+          <div class="schedule-actions">
+            <button id="download-imam-csv" type="button" class="button outline small">Unduh CSV ↓</button>
+            <button id="print-imam-schedule" type="button" class="button outline small">Cetak</button>
+            <button id="save-imam-schedule" type="button" class="button primary small" hidden>Simpan jadwal ✓</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead><tr><th>No.</th><th>Tanggal</th><th>Hari</th><th>Nama Imam</th><th>Status</th></tr></thead>
+            <tbody id="imam-schedule-body"></tbody>
+          </table>
+        </div>
+        <p class="form-help">Nama imam belum diisi karena belum ada daftar penugasan resmi.</p>
+      </div>
+    </section>
+
+    <section class="page-content certificate-section" id="e-sertifikat">
+      <div class="container">
+        <article class="content-card certificate-card v13-certificate-intro">
+          <span class="certificate-icon" aria-hidden="true">▤</span>
+          <div>
+            <span class="kicker">DOKUMEN PESERTA</span>
+            <h2>E-Sertifikat <em>BERLIAN.</em></h2>
+            <p>Peserta dapat mencari sertifikat menggunakan nama lengkap dan kode akses yang diberikan panitia. Pengurus yang berwenang dapat mengunggah serta mengelola file PDF.</p>
+            <a class="button primary small" href="e-sertifikat.html">Buka halaman pencarian sertifikat →</a>
+          </div>
+        </article>
+
+        <section class="certificate-admin-panel" id="certificate-admin-panel" hidden aria-labelledby="certificate-admin-title">
+          <div class="section-heading v13-certificate-heading">
+            <span class="kicker">KHUSUS PENGURUS</span>
+            <h2 id="certificate-admin-title">Kelola <em>sertifikat.</em></h2>
+            <p>Panel ini hanya tersedia bagi Admin dan Editor Kemenag OSPAI.</p>
+          </div>
+          <form id="certificate-upload-form" class="certificate-form" novalidate>
+            <div class="certificate-form-grid">
+              <div class="v13-field">
+                <label for="certificate-recipient">Nama lengkap penerima</label>
+                <input id="certificate-recipient" name="recipientName" type="text" maxlength="120" autocomplete="name" required placeholder="Nama sesuai sertifikat">
+              </div>
+              <div class="v13-field">
+                <label for="certificate-type">Jenis sertifikat</label>
+                <select id="certificate-type" name="certificateType" required>
+                  <option value="Peserta">Peserta</option>
+                  <option value="Imam Tarawih">Imam Tarawih</option>
+                  <option value="Panitia">Panitia</option>
+                  <option value="Pemateri">Pemateri</option>
+                  <option value="Pengurus">Pengurus</option>
+                </select>
+              </div>
+              <div class="v13-field">
+                <label for="certificate-issued-at">Tanggal penerbitan</label>
+                <input id="certificate-issued-at" name="issuedAt" type="date" required>
+              </div>
+              <div class="v13-field">
+                <label for="certificate-pdf">File sertifikat (PDF, maksimal 5 MB)</label>
+                <input id="certificate-pdf" name="certificateFile" type="file" accept="application/pdf,.pdf" required>
+              </div>
+            </div>
+            <p class="v13-form-help">Setiap sertifikat memperoleh kode akses acak. Salin kode tersebut dan sampaikan kepada penerima secara pribadi.</p>
+            <button class="button primary" type="submit" id="certificate-upload-submit">+ Upload Sertifikat</button>
+            <p class="v13-feedback" id="certificate-upload-feedback" role="status" aria-live="polite">Upload hanya tersedia setelah Supabase Storage dan hak akses aktif.</p>
+            <div class="certificate-issued-code" id="certificate-issued-code" hidden></div>
+          </form>
+
+          <div class="certificate-admin-list-wrap">
+            <div class="section-heading v13-certificate-heading">
+              <span class="kicker">ARSIP SERTIFIKAT</span>
+              <h3>Sertifikat yang tersimpan</h3>
+            </div>
+            <div class="v13-field certificate-admin-filter">
+              <label for="certificate-admin-search">Cari penerima atau nomor sertifikat</label>
+              <input id="certificate-admin-search" type="search" placeholder="Ketik nama atau nomor sertifikat">
+            </div>
+            <div class="certificate-admin-list" id="certificate-admin-list" aria-live="polite"><p>Memuat daftar sertifikat…</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="home.html"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span></a>
+      <p>Pusat informasi dan administrasi Divisi Kementerian Keagamaan OSPAI.</p>
+      <a href="#top" class="back-top">Kembali ke atas ↑</a>
+    </div>
+    <div class="container footer-bottom">© <span data-current-year>2026</span> Kemenag OSPAI Al-Ihsan</div>
+  </footer>
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
