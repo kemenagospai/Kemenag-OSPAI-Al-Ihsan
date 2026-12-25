@@ -1,0 +1,650 @@
+/*
+ * Kemenag OSPAI Al-Ihsan — responsive layout refinement
+ * Compatible with the existing V1.3.1 global style.css and site-nav.js.
+ * This file changes presentation only; it does not alter authentication or data flows.
+ */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+picture,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+main,
+section,
+article,
+.container {
+  min-width: 0;
+}
+
+/* Slightly tighten the desktop header before switching to the mobile drawer. */
+@media (min-width: 1081px) and (max-width: 1260px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .main-nav {
+    gap: clamp(5px, 0.8vw, 10px);
+  }
+
+  .nav-link {
+    font-size: 9px;
+  }
+
+  .nav-admin {
+    padding-inline: 9px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-copy strong {
+    font-size: 10px;
+  }
+}
+
+/* Tablet and phone navigation: compact off-canvas drawer + tidy submenu cards. */
+@media (max-width: 1080px) {
+  .site-header {
+    z-index: 1000;
+  }
+
+  .header-inner {
+    min-height: 72px;
+    gap: 12px;
+  }
+
+  .nav-toggle {
+    display: flex;
+    flex: 0 0 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .nav-toggle span {
+    width: 22px;
+    margin: 3px 0;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 3px solid rgba(36, 112, 82, .25);
+    outline-offset: 2px;
+  }
+
+  body.nav-open::before {
+    position: fixed;
+    z-index: 998;
+    inset: 0;
+    content: "";
+    background: rgba(7, 30, 22, .48);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+
+  .main-nav {
+    position: absolute;
+    z-index: 1001;
+    top: 100%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    height: auto;
+    display: flex;
+    visibility: hidden;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 2px;
+    width: min(88vw, 390px);
+    max-width: 100%;
+    max-height: calc(100dvh - 111px);
+    padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-radius: 15px 0 0 0;
+    background: var(--paper);
+    box-shadow: -18px 0 42px rgba(8, 40, 28, .16);
+    pointer-events: none;
+    transform: translateX(105%);
+    transition: transform .24s ease, visibility .24s ease;
+  }
+
+  .main-nav.is-open {
+    display: flex;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .main-nav > .nav-link {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 0 9px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .main-nav > .nav-link.active::after {
+    display: none;
+  }
+
+  .nav-group {
+    display: block;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .nav-group-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 0 9px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .nav-group-toggle span {
+    display: inline-block;
+    transition: transform .18s ease;
+  }
+
+  .nav-group.is-open > .nav-group-toggle span {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu,
+  .agenda-dropdown {
+    position: static;
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 9px 0 12px 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .nav-group:not(.is-open) > .dropdown-menu {
+    display: none;
+  }
+
+  .nav-group.is-open > .dropdown-menu {
+    display: grid;
+  }
+
+  .dropdown-menu a {
+    display: flex;
+    min-width: 0;
+    min-height: 58px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 9px 10px;
+    border: 1px solid rgba(18, 63, 50, .07);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    background: #edf2ed;
+    color: #40534a;
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .dropdown-menu a:hover,
+  .dropdown-menu a:focus-visible {
+    background: var(--g100);
+    color: var(--g900);
+  }
+
+  .dropdown-menu small {
+    margin-top: 0;
+    color: #78867c;
+    font-size: 8px;
+    line-height: 1.35;
+  }
+
+  .nav-admin {
+    display: flex;
+    width: 100%;
+    min-height: 45px;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .nav-logout {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 7px;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    gap: 30px;
+  }
+}
+
+/* Tablet page layouts. */
+@media (max-width: 900px) {
+  .hero-grid,
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-panel {
+    min-height: 270px;
+  }
+
+  .agenda-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-controls {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .calendar-controls > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .schedule-summary {
+    flex-wrap: wrap;
+  }
+
+  .schedule-actions {
+    width: 100%;
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Phone layout. */
+@media (max-width: 760px) {
+  .container {
+    width: min(calc(100% - 32px), var(--container));
+  }
+
+  .header-inner {
+    min-height: 70px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px 11px 11px 4px;
+    font-size: 22px;
+  }
+
+  .brand-copy strong {
+    font-size: 10px;
+    letter-spacing: .09em;
+  }
+
+  .brand-copy small {
+    font-size: 8px;
+  }
+
+  .main-nav {
+    max-height: calc(100dvh - 103px);
+    width: min(90vw, 390px);
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .login-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .login-art {
+    min-height: clamp(220px, 32vh, 285px);
+    padding: 22px 22px 20px;
+  }
+
+  .login-art .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .login-art-copy {
+    margin: 24px 0 3px;
+  }
+
+  .login-art h1 {
+    margin: 10px 0;
+    font-size: clamp(29px, 7vw, 38px);
+  }
+
+  .login-art-copy p {
+    max-width: 44ch;
+    margin: 5px 0;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .art-pattern {
+    right: -50px;
+    bottom: -35px;
+    font-size: 210px;
+  }
+
+  .art-bottom {
+    font-size: 7px;
+  }
+
+  .login-panel {
+    min-height: 0;
+    padding: 34px 22px 70px;
+  }
+
+  .login-wrap {
+    max-width: 440px;
+  }
+
+  .login-wrap h2 {
+    font-size: 33px;
+  }
+
+  .login-copyright {
+    right: 22px;
+    bottom: 16px;
+    left: 22px;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 8vw, 45px);
+  }
+
+  .hero-panel {
+    min-height: 245px;
+    padding: 25px;
+  }
+
+  .hero-panel-content strong {
+    font-size: 32px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .page-hero {
+    padding: 38px 0;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(32px, 8vw, 44px);
+    overflow-wrap: anywhere;
+  }
+
+  .page-hero p,
+  .section-heading p,
+  .content-card p {
+    font-size: 11px;
+  }
+
+  .page-content {
+    padding: 28px 0 44px;
+  }
+
+  .section-heading h2,
+  .content-card h2 {
+    font-size: clamp(26px, 6vw, 32px);
+  }
+
+  .content-card {
+    padding: 20px 18px;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .quick-card {
+    min-height: 138px;
+    padding: 16px;
+  }
+
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-card,
+  .selected-panel {
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .agenda-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .calendar-controls {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendar-controls > * {
+    min-width: 0;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .day {
+    min-height: 40px;
+  }
+
+  .event-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .event-body,
+  .event-body h3,
+  .event-body p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .event-body h3 {
+    font-size: 16px;
+  }
+
+  .event-actions {
+    grid-column: 2;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .schedule-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .schedule-actions {
+    display: grid;
+    grid-column: 1 / -1;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .schedule-actions .button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
+  .certificate-card {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .span-2 {
+    grid-column: auto;
+  }
+
+  .dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+  }
+
+  .dialog form {
+    padding: 18px;
+  }
+
+  .footer-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .footer-main p {
+    margin: 0;
+  }
+
+  .footer-bottom {
+    padding-bottom: max(15px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: min(calc(100% - 28px), var(--container));
+  }
+
+  .main-nav {
+    width: min(94vw, 390px);
+  }
+
+  .quick-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-card,
+  .selected-panel {
+    padding: 12px;
+  }
+
+  .day {
+    min-height: 37px;
+    font-size: 10px;
+  }
+
+  .weekday {
+    font-size: 8px;
+  }
+
+  .schedule-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agenda-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .event-actions {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav,
+  .nav-toggle span,
+  .nav-group-toggle span {
+    transition: none !important;
+  }
+}
