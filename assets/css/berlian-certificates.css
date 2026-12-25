@@ -1,0 +1,68 @@
+/* V1.3.1 certificate module styling; scoped to BERLIAN certificate components. */
+.v13-certificate-intro { display:flex; align-items:flex-start; gap:24px; padding:30px; }
+.v13-certificate-intro > div { min-width:0; }
+.v13-certificate-intro h2 { margin:8px 0 10px; color:var(--green-950,#123f32); font-family:var(--serif,Georgia,serif); font-size:clamp(26px,3vw,34px); font-weight:500; }
+.v13-certificate-intro h2 em { color:var(--green-700,#27634d); }
+.v13-certificate-intro p { color:var(--muted,#68766e); font-size:13px; line-height:1.8; margin:0 0 16px; }
+.certificate-admin-panel { margin-top:28px; padding:clamp(18px,3vw,30px); border:1px solid var(--line,#dce4dd); border-radius:8px; background:#fff; }
+.v13-certificate-heading { margin-bottom:20px; }
+.v13-certificate-heading h2,.v13-certificate-heading h3 { margin:7px 0; color:var(--green-950,#123f32); font-family:var(--serif,Georgia,serif); font-weight:500; }
+.v13-certificate-heading h2 { font-size:30px; }
+.v13-certificate-heading h3 { font-size:24px; }
+.v13-certificate-heading p { color:var(--muted,#68766e); font-size:12px; line-height:1.7; }
+.certificate-form { padding:clamp(16px,3vw,24px); border:1px solid var(--line,#dce4dd); border-radius:7px; background:#f8faf8; }
+.certificate-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
+.v13-field { display:flex; flex-direction:column; gap:7px; min-width:0; }
+.v13-field label { color:var(--green-950,#123f32); font-size:12px; font-weight:650; }
+.v13-field input,.v13-field select { box-sizing:border-box; width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--line,#dce4dd); border-radius:5px; background:#fff; color:#27372e; font:inherit; font-size:13px; }
+.v13-field input:focus,.v13-field select:focus { outline:3px solid rgba(30,111,79,.13); border-color:#27634d; }
+.v13-field small { color:var(--muted,#68766e); font-size:11px; line-height:1.5; }
+.v13-form-help { margin:15px 0; color:var(--muted,#68766e); font-size:11px; line-height:1.7; }
+.v13-feedback { min-height:20px; margin:12px 0 0; color:var(--muted,#68766e); font-size:12px; line-height:1.6; }
+.v13-feedback[data-type="error"] { color:#a43c32; }
+.v13-feedback[data-type="success"] { color:#176443; }
+.certificate-issued-code { display:flex; flex-wrap:wrap; align-items:center; gap:11px; margin-top:15px; padding:15px; border:1px solid #c7dfd1; border-radius:6px; background:#eef7f1; color:#123f32; }
+.certificate-issued-code code { padding:7px 10px; border-radius:4px; background:#fff; font-size:14px; font-weight:800; letter-spacing:.06em; }
+.certificate-issued-code small { flex-basis:100%; color:#68766e; font-size:11px; line-height:1.6; }
+.certificate-admin-list-wrap { margin-top:28px; }
+.certificate-admin-filter { max-width:460px; margin-bottom:15px; }
+.certificate-admin-list { display:grid; gap:10px; }
+.certificate-admin-list > p { color:var(--muted,#68766e); font-size:12px; }
+.certificate-admin-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:15px; border:1px solid var(--line,#dce4dd); border-radius:6px; background:#fff; }
+.certificate-admin-row-info { display:grid; gap:5px; min-width:0; }
+.certificate-admin-row strong { color:var(--green-950,#123f32); font-size:13px; }
+.certificate-admin-row small { color:var(--muted,#68766e); font-size:11px; overflow-wrap:anywhere; }
+.certificate-admin-actions { display:flex; gap:9px; flex-shrink:0; align-items:center; }
+.certificate-archive-button { border:0; background:transparent; color:#9a4438; font:inherit; font-size:12px; cursor:pointer; }
+.certificate-public-page { min-height:100vh; display:flex; flex-direction:column; background:var(--paper,#fbfaf7); }
+.certificate-public-header { background:#fff; border-bottom:1px solid var(--line,#dce4dd); }
+.certificate-public-header-inner { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.certificate-public-main { flex:1; padding:58px 0 65px; }
+.certificate-public-container { max-width:760px; }
+.certificate-public-heading { max-width:660px; margin:0 auto 27px; text-align:center; }
+.certificate-public-heading h1 { margin:11px 0; color:var(--green-950,#123f32); font-family:var(--serif,Georgia,serif); font-size:clamp(33px,6vw,48px); line-height:1.13; font-weight:500; }
+.certificate-public-heading h1 em { color:var(--green-700,#27634d); }
+.certificate-public-heading p { color:var(--muted,#68766e); font-size:13px; line-height:1.8; }
+.certificate-search-card { padding:clamp(22px,5vw,38px); border:1px solid var(--line,#dce4dd); border-radius:8px; background:#fff; box-shadow:0 14px 38px rgba(15,47,35,.055); }
+.certificate-search-card > .certificate-icon { margin-bottom:15px; }
+.certificate-search-card h2 { margin:0 0 22px; color:var(--green-950,#123f32); font-family:var(--serif,Georgia,serif); font-size:26px; }
+.certificate-search-form { display:grid; gap:17px; }
+.certificate-search-submit { width:100%; justify-content:center; min-height:46px; }
+.certificate-search-result { display:grid; justify-items:start; gap:10px; margin-top:22px; padding:19px; border:1px solid #c7dfd1; border-radius:6px; background:#eef7f1; }
+.certificate-search-result h3 { margin:0; color:#176443; font-size:14px; }
+.certificate-result-name { margin:0; color:var(--green-950,#123f32); font-size:18px; font-weight:750; }
+.certificate-result-meta { margin:0; color:var(--muted,#68766e); font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+.certificate-search-result small { color:var(--muted,#68766e); font-size:11px; line-height:1.6; }
+.certificate-privacy-note { max-width:620px; margin:18px auto; color:var(--muted,#68766e); font-size:11px; line-height:1.7; text-align:center; }
+.certificate-return-link { margin-top:23px; text-align:center; }
+.certificate-public-footer { padding-top:0; }
+@media(max-width:640px) {
+  .v13-certificate-intro { padding:21px; gap:15px; }
+  .certificate-form-grid { grid-template-columns:1fr; }
+  .certificate-admin-row { align-items:flex-start; flex-direction:column; }
+  .certificate-admin-actions { width:100%; }
+  .certificate-admin-actions > * { flex:1; }
+  .certificate-public-header-inner { min-height:70px; }
+  .certificate-public-header-inner .brand-copy small { display:none; }
+  .certificate-public-main { padding:38px 0 50px; }
+}
