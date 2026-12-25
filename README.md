@@ -1,2 +1,67 @@
-# Kemenag-OSPAI-Al-Ihsan
-website pengurus kemenag
+# Kemenag OSPAI Al-Ihsan — V1.2.3 GitHub Pages
+
+Paket ini disiapkan untuk repository GitHub Pages `ilhamyudapratama027-svg/kemenagospai` dan path proyek `/kemenagospai/`.
+
+## Perubahan V1.2.3
+- `index.html` menjadi halaman login pertama.
+- Login memakai Supabase Auth; username alias `kemenag.id` dipetakan ke email admin Supabase.
+- Setelah login berhasil, pengguna masuk ke `home.html`.
+- Seluruh halaman menggunakan tautan relatif sehingga cocok pada GitHub Pages project site `/kemenagospai/`.
+- Profil, Visi-Misi, Anggota, Agenda, Detail Agenda, BERLIAN, Notulensi, Uang Kas, Dokumentasi, Arsip, dan Dashboard Admin dipisahkan ke halaman masing-masing.
+- Menu mobile menggunakan tombol hamburger dan submenu klik yang terbuka ke bawah serta dapat digulir.
+- Agenda dan jadwal imam menggunakan tabel Supabase yang sudah dibuat pada migrasi V1.2.
+- File kredensial: URL dan publishable key proyek telah diisi. Email admin masih perlu dimasukkan setelah akun Auth dibuat.
+
+## Penting: migrasi database
+Kamu sudah menginformasikan bahwa SQL Migration telah dijalankan di proyek Supabase. Karena itu, **jangan jalankan ulang `001_kemenag_ospai_v12.sql` sekarang**. Jalankan file pemeriksaan `supabase/diagnostics/check_v12.sql` untuk memastikan tabel dan data tersedia.
+
+Jika belum membuat akun admin:
+1. Buka Supabase Dashboard → Authentication → Users → Add user.
+2. Buat akun menggunakan email yang dapat diakses organisasi dan tetapkan password baru yang kuat.
+3. Salin UUID user tersebut.
+4. Isi UUID pada `supabase/setup/create_admin_profile_template.sql`, lalu jalankan SQL tersebut satu kali.
+5. Buka `assets/js/supabase-config.js` dan isi email pada `loginAliases["kemenag.id"]` dengan email yang sama.
+6. Jangan memasukkan password ke JavaScript atau repository.
+
+Username tampilan `kemenag.id` bukan metode login native Supabase. Aplikasi menerjemahkannya menjadi email, lalu memanggil `signInWithPassword`. Supabase mendukung sign-in password menggunakan email atau nomor telepon. Referensi: https://supabase.com/docs/reference/javascript/auth-signinwithpassword
+
+## Deploy ke GitHub Pages
+1. Unduh ZIP dan ekstrak.
+2. Buka folder `kemenag-ospai-v1.2.3-github` di VS Code.
+3. Periksa `assets/js/supabase-config.js`; isi email admin setelah user Auth dibuat.
+4. Salin seluruh isi folder (termasuk `index.html`, `assets/`, `.nojekyll`, dan `404.html`) ke root repository `kemenagospai`.
+5. Commit dan push ke branch yang dipakai GitHub Pages.
+6. Pastikan repository Settings → Pages menggunakan branch publikasi yang benar dan folder `/ (root)` atau lokasi folder tempat file disalin.
+7. Setelah deployment selesai, buka `https://ilhamyudapratama027-svg.github.io/kemenagospai/`.
+
+GitHub Pages menerbitkan file statis dari branch dan folder yang dipilih. Link dan aset dalam proyek ini menggunakan path relatif agar cocok dengan subpath repository. Dokumentasi: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## Struktur halaman
+- `index.html` — login.
+- `home.html` — dashboard/beranda setelah login.
+- `profil.html`, `visi-misi.html`, `anggota.html` — halaman profil terpisah.
+- `agenda.html`, `agenda-detail.html` — kalender dan detail agenda.
+- `berlian.html` — 22 slot jadwal imam 10 Februari–3 Maret 2027 dan area E-Sertifikat.
+- `notulensi.html`, `uang-kas.html`, `dokumentasi.html`, `arsip.html` — halaman modul terpisah; CRUD/upload permanen modul tersebut belum dikembangkan.
+- `admin.html` — dashboard ringkas pengurus.
+- `assets/js/` — Supabase client, auth guard, login, navigasi, halaman, dashboard.
+- `assets/images/pondok-al-ihsan.webp` — foto pesantren opsional; salin foto dari versi sebelumnya ke lokasi ini jika ingin menampilkannya pada halaman login.
+- `supabase/` — migration, diagnostik, dan template profil admin.
+
+## Keamanan
+- Publishable key memang digunakan pada browser; aktifkan RLS dan pertahankan privilege minimum.
+- Jangan menyertakan `sb_secret_*`, `service_role`, password database, atau password akun pada frontend/repository.
+- Screenshot sebelumnya menampilkan Secret Key. Anggap key itu terekspos dan rotasi/hapus dari Supabase Settings → API Keys → Secret keys. Tidak ada secret key yang dimasukkan ke paket ini.
+- Halaman internal diberi `noindex` dan `robots.txt` melarang crawling. Ini bukan pengganti autentikasi/RLS. GitHub Pages adalah hosting statis: HTML/JS dapat dibaca publik; jangan menaruh data sensitif langsung di file halaman.
+- Proteksi data nyata dilakukan dengan Supabase Auth dan RLS. Auth guard pada halaman hanya mengatur pengalaman navigasi, bukan menjadi satu-satunya lapisan keamanan.
+
+## Batasan V1.2.3
+- Form tambah agenda dan penyimpanan jadwal imam aktif setelah role admin/editor terbaca dan Supabase terhubung.
+- Modul Notulensi, Kas, Dokumentasi, Arsip dan upload E-Sertifikat masih kerangka halaman untuk V1.3.
+- Belum ada verifikasi email reset-password UI, manajemen pengguna, atau pendaftaran publik.
+- Foto pesantren perlu ditempatkan di `assets/images/pondok-al-ihsan.webp` jika ingin digunakan kembali sebagai gambar banner. Paket ini menyediakan layout yang tetap utuh tanpa bergantung pada foto.
+
+
+## GitHub Pages: pemulihan tampilan tanpa CSS
+
+Jika website hanya menampilkan HTML polos, stylesheet tidak termuat. Pastikan file `assets/css/style.css` benar-benar ada pada root repository dalam folder huruf kecil `assets/css/`, dan seluruh JavaScript tersedia pada `assets/js/`. Pada GitHub Pages project site, file tersebut harus dapat dibuka di `https://USERNAME.github.io/REPOSITORY/assets/css/style.css`. Upload seluruh isi ZIP ke root repository (jangan membuat subfolder `kemenag-ospai-v1.2.3-github/` tambahan). Gunakan Settings → Pages → branch publikasi → `/(root)`. Setelah deployment, lakukan hard refresh `Ctrl+F5`.

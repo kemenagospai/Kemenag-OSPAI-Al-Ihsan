@@ -1,0 +1,14 @@
+PANDUAN UPLOAD GITHUB PAGES
+
+1. Ekstrak ZIP ini.
+2. Buka folder hasil ekstraksi. Di dalamnya langsung terlihat index.html dan folder assets.
+3. Upload SELURUH ISI folder ini ke ROOT repository KEMENAG-OSPAI-AL-IHSAN, bukan folder pembungkus ZIP.
+4. Pastikan struktur persis: assets/css/style.css dan assets/js/*.js. Nama folder huruf kecil: assets, css, js.
+5. GitHub repository > Settings > Pages: pilih branch publikasi dan folder /(root).
+6. Tunggu deployment.
+7. Uji URL berikut pada browser:
+   https://kemenagospai.github.io/KEMENAG-OSPAI-AL-IHSAN/assets/css/style.css
+   URL pertama harus menampilkan teks CSS, bukan 404.
+8. Hard refresh website utama dengan Ctrl+F5.
+
+Catatan: URL yang terlihat pada screenshot menggunakan GitHub Pages project site di /KEMENAG-OSPAI-AL-IHSAN/. Link aset relatif ./assets/... cocok untuk struktur ini.
