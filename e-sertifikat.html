@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pencarian dan unduh e-sertifikat BERLIAN Kemenag OSPAI Al-Ihsan.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123f32">
+  <title>E-Sertifikat BERLIAN | Kemenag OSPAI</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/berlian-certificates.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabase-config.js"></script>
+  <script src="./assets/js/berlian-certificates.js" defer></script>
+</head>
+<body class="certificate-public-page" id="top">
+  <header class="certificate-public-header">
+    <div class="container certificate-public-header-inner">
+      <a class="brand" href="./index.html" aria-label="Kembali ke portal Kemenag OSPAI">
+        <span class="brand-mark">K<span>+</span></span>
+        <span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span>
+      </a>
+      <a class="text-link" href="./berlian.html">Halaman BERLIAN ↗</a>
+    </div>
+  </header>
+  <main class="certificate-public-main">
+    <div class="container certificate-public-container">
+      <div class="certificate-public-heading">
+        <span class="kicker">PROGRAM UNGGULAN KEMENAG OSPAI</span>
+        <h1>E-Sertifikat <em>BERLIAN 2027.</em></h1>
+        <p>Masukkan nama lengkap dan kode akses sertifikat yang diberikan panitia untuk menemukan dokumen PDF milikmu.</p>
+      </div>
+      <section class="certificate-search-card" aria-labelledby="certificate-search-title">
+        <span class="certificate-icon" aria-hidden="true">▤</span>
+        <h2 id="certificate-search-title">Cari sertifikat</h2>
+        <form id="certificate-search-form" class="certificate-search-form" novalidate>
+          <div class="v13-field">
+            <label for="certificate-search-name">Nama lengkap penerima</label>
+            <input id="certificate-search-name" name="recipientName" type="text" maxlength="120" autocomplete="name" required placeholder="Masukkan nama sesuai sertifikat">
+          </div>
+          <div class="v13-field">
+            <label for="certificate-search-code">Kode akses sertifikat</label>
+            <input id="certificate-search-code" name="certificateNumber" type="text" maxlength="40" autocapitalize="characters" spellcheck="false" required placeholder="BLN-2027-XXXXXXXXXXXXXXXX">
+            <small>Kode akses diberikan secara pribadi oleh panitia.</small>
+          </div>
+          <button class="button primary certificate-search-submit" id="certificate-search-submit" type="submit">Cari Sertifikat →</button>
+          <p class="v13-feedback" id="certificate-search-feedback" role="status" aria-live="polite">Pencarian memerlukan nama dan kode akses yang sesuai.</p>
+        </form>
+        <div class="certificate-search-result" id="certificate-search-result" hidden aria-live="polite"></div>
+      </section>
+      <p class="certificate-privacy-note">Sertifikat disimpan di penyimpanan privat. Tautan unduh berlaku sementara dan tidak ditampilkan sebagai daftar publik.</p>
+      <div class="certificate-return-link"><a class="text-link" href="./index.html">← Kembali ke portal Kemenag OSPAI</a></div>
+    </div>
+  </main>
+  <footer class="site-footer certificate-public-footer">
+    <div class="container footer-bottom">© <span data-current-year>2026</span> Kemenag OSPAI Al-Ihsan · E-Sertifikat BERLIAN</div>
+  </footer>
+</body>
+</html>
