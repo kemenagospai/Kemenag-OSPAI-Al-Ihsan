@@ -193,6 +193,128 @@
     return data.signedUrl;
   }
 
+  // Modul Buku Kas V1.6. Seluruh query tunduk pada RLS migration 004.
+  async function loadCashTransactions() {
+    const c = requireClient();
+    const rows = [];
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await c.from('cash_transactions')
+        .select('id,transaction_date,transaction_type,category,counterparty,description,amount,status,void_reason,voided_by,voided_at,receipt_path,receipt_name,receipt_mime,receipt_size,created_by,updated_by,created_at,updated_at')
+        .order('transaction_date', { ascending: false })
+        .order('created_at', { ascending: false })
+        .range(offset, offset + pageSize - 1);
+      if (error) throw error;
+      rows.push(...(data || []));
+      if (!data || data.length < pageSize) break;
+    }
+    return rows;
+  }
+
+  async function insertCashTransaction(record) {
+    const c = requireClient();
+    const { data: userData, error: userError } = await c.auth.getUser();
+    if (userError) throw userError;
+    if (!userData.user?.id) throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
+    const payload = {
+      transaction_date: record.transaction_date,
+      transaction_type: record.transaction_type,
+      category: record.category,
+      counterparty: record.counterparty || null,
+      description: record.description || '',
+      amount: record.amount,
+      created_by: userData.user.id,
+      status: 'posted'
+    };
+    const { data, error } = await c.from('cash_transactions').insert(payload).select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function updateCashTransaction(id, record) {
+    const payload = {
+      transaction_date: record.transaction_date,
+      transaction_type: record.transaction_type,
+      category: record.category,
+      counterparty: record.counterparty || null,
+      description: record.description || '',
+      amount: record.amount
+    };
+    const { data, error } = await requireClient().from('cash_transactions')
+      .update(payload).eq('id', id).eq('status', 'posted').select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function voidCashTransaction(id, reason) {
+    const cleanReason = String(reason || '').trim();
+    if (cleanReason.length < 8) throw new Error('Alasan pembatalan minimal 8 karakter.');
+    const { data, error } = await requireClient().from('cash_transactions')
+      .update({ status: 'voided', void_reason: cleanReason })
+      .eq('id', id).eq('status', 'posted').select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function uploadCashReceipt(transactionId, file, contentType) {
+    const c = requireClient();
+    const { data: userData, error: userError } = await c.auth.getUser();
+    if (userError) throw userError;
+    if (!userData.user?.id) throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
+    const safeName = String(file?.name || 'bukti-transaksi').normalize('NFKC')
+      .replace(/[\\/]/g, '-')
+      .replace(/[^\\p{L}\\p{N}._-]+/gu, '-')
+      .replace(/-+/g, '-')
+      .replace(/^[-.]+|[-.]+$/g, '')
+      .slice(0, 100) || 'bukti-transaksi';
+    const path = `${userData.user.id}/${transactionId}/${Date.now()}-${safeName}`;
+    const { error } = await c.storage.from('cash-transaction-receipts').upload(path, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: contentType || file.type || 'application/octet-stream'
+    });
+    if (error) throw error;
+    return path;
+  }
+
+  async function attachCashReceipt(transactionId, file, path, contentType) {
+    const { data, error } = await requireClient().from('cash_transactions')
+      .update({
+        receipt_path: path,
+        receipt_name: file.name,
+        receipt_mime: contentType || file.type,
+        receipt_size: file.size
+      })
+      .eq('id', transactionId).eq('status', 'posted')
+      .is('receipt_path', null).select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function removeCashReceipt(path) {
+    if (!path) return;
+    const { error } = await requireClient().storage.from('cash-transaction-receipts').remove([path]);
+    if (error) throw error;
+  }
+
+  async function createCashReceiptSignedUrl(path) {
+    if (!path) throw new Error('Bukti transaksi tidak tersedia.');
+    const { data, error } = await requireClient().storage.from('cash-transaction-receipts').createSignedUrl(path, 300);
+    if (error) throw error;
+    if (!data?.signedUrl) throw new Error('Tautan bukti transaksi tidak berhasil dibuat.');
+    return data.signedUrl;
+  }
+
+  async function loadCashTransactionAudit(transactionId) {
+    const { data, error } = await requireClient().from('cash_transaction_audit')
+      .select('id,transaction_id,action,actor_user_id,before_data,after_data,created_at')
+      .eq('transaction_id', transactionId)
+      .order('created_at', { ascending: false })
+      .limit(50);
+    if (error) throw error;
+    return data || [];
+  }
+
   async function migrateLegacyLocalData() {
     const c = requireClient();
     const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } };
@@ -229,6 +351,9 @@
     loadEvents, insertEvent, deleteEvent, loadTarawihSchedules, saveTarawihSchedules,
     loadMeetingMinutes, insertMeetingMinute, updateMeetingMinute, setMeetingMinuteStatus,
     deleteMeetingMinute, uploadMeetingMinuteFile, removeMeetingMinuteFile, createMeetingMinuteFileUrl,
+    loadCashTransactions, insertCashTransaction, updateCashTransaction, voidCashTransaction,
+    uploadCashReceipt, attachCashReceipt, removeCashReceipt, createCashReceiptSignedUrl,
+    loadCashTransactionAudit,
     migrateLegacyLocalData
   };
 })();
