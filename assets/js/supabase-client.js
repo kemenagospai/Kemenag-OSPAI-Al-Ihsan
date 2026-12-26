@@ -268,7 +268,7 @@
     if (!userData.user?.id) throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
     const safeName = String(file?.name || 'bukti-transaksi').normalize('NFKC')
       .replace(/[\\/]/g, '-')
-      .replace(/[^\\p{L}\\p{N}._-]+/gu, '-')
+      .replace(/[^\p{L}\p{N}._-]+/gu, '-')
       .replace(/-+/g, '-')
       .replace(/^[-.]+|[-.]+$/g, '')
       .slice(0, 100) || 'bukti-transaksi';
