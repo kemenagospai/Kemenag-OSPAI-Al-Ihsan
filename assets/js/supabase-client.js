@@ -217,6 +217,7 @@
     if (userError) throw userError;
     if (!userData.user?.id) throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
     const payload = {
+      id: record.id,
       transaction_date: record.transaction_date,
       transaction_type: record.transaction_type,
       category: record.category,
@@ -224,7 +225,11 @@
       description: record.description || '',
       amount: record.amount,
       created_by: userData.user.id,
-      status: 'posted'
+      status: 'posted',
+      receipt_path: record.receipt_path || null,
+      receipt_name: record.receipt_name || null,
+      receipt_mime: record.receipt_mime || null,
+      receipt_size: record.receipt_size || null
     };
     const { data, error } = await c.from('cash_transactions').insert(payload).select().single();
     if (error) throw error;
