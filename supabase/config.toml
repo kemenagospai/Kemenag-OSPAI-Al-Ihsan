@@ -1,0 +1,5 @@
+# Konfigurasi Supabase CLI untuk Kemenag OSPAI.
+# Endpoint lookup mengandalkan verifikasi nama lengkap + kode akses di handler.
+# Oleh karena itu verifikasi JWT platform dimatikan khusus untuk function ini.
+[functions.lookup-berlian-certificate]
+verify_jwt = false
