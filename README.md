@@ -77,7 +77,7 @@ Jika migration belum dijalankan, halaman akan menampilkan pesan bahwa tabel/buck
 
 ## Batasan V1.2.3
 - Form tambah agenda dan penyimpanan jadwal imam aktif setelah role admin/editor terbaca dan Supabase terhubung.
-- Notulensi Rapat telah dikembangkan pada V1.5 tahap pertama; penerapan database tetap memerlukan migration 003. Modul Kas, Dokumentasi, dan Arsip masih menunggu tahap pengembangan masing-masing. Upload E-Sertifikat belum termasuk pada tahap ini.
+- Notulensi Rapat telah dikembangkan pada V1.5 tahap pertama. Uang Kas Divisi V1.6 sedang disiapkan pada branch feature terpisah dan belum digabungkan ke main. Dokumentasi dan Arsip masih menunggu tahap pengembangan masing-masing. Upload E-Sertifikat belum termasuk pada tahap ini.
 - Belum ada verifikasi email reset-password UI, manajemen pengguna, atau pendaftaran publik.
 - Foto pesantren perlu ditempatkan di `assets/images/pondok-al-ihsan.webp` jika ingin digunakan kembali sebagai gambar banner. Paket ini menyediakan layout yang tetap utuh tanpa bergantung pada foto.
 
