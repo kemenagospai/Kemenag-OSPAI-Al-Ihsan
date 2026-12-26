@@ -153,8 +153,10 @@ begin
     raise exception 'Transaksi yang sudah dibatalkan tidak dapat diubah kembali.';
   end if;
 
-  if new.id is distinct from old.id or new.created_by is distinct from old.created_by then
-    raise exception 'Identitas transaksi dan pembuat tidak dapat diubah.';
+  if new.id is distinct from old.id
+     or new.created_by is distinct from old.created_by
+     or new.created_at is distinct from old.created_at then
+    raise exception 'Identitas transaksi, pembuat, dan waktu pencatatan tidak dapat diubah.';
   end if;
 
   if row(new.receipt_path, new.receipt_name, new.receipt_mime, new.receipt_size)
