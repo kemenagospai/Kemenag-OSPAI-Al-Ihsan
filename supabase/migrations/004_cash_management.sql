@@ -1,7 +1,7 @@
 -- Kemenag OSPAI V1.6 — Buku Kas Divisi
 -- Jalankan SETELAH migration 001, 002, dan 003 berhasil.
 -- Hak akses data kas hanya Admin dan Bendahara (treasurer).
--- Transaksi tidak dapat dihapus permanen. Koreksi final dilakukan dengan void oleh Admin.
+-- Transaksi tidak dihapus permanen. Pembatalan hanya dapat dilakukan Admin.
 
 begin;
 
@@ -27,13 +27,14 @@ create table if not exists public.cash_transactions (
   transaction_date date not null,
   transaction_type text not null check (transaction_type in ('income', 'expense')),
   category text not null check (length(trim(category)) between 2 and 80),
+  counterparty text check (counterparty is null or length(counterparty) <= 160),
   description text not null default '' check (length(description) <= 1000),
   amount bigint not null check (amount between 1 and 9007199254740991),
   status text not null default 'posted' check (status in ('posted', 'voided')),
   void_reason text,
   voided_by uuid references auth.users(id) on delete set null,
   voided_at timestamptz,
-  receipt_path text,
+  receipt_path text unique,
   receipt_name text,
   receipt_mime text,
   receipt_size bigint check (receipt_size is null or receipt_size between 1 and 20971520),
@@ -93,16 +94,14 @@ using (
   )
 )
 with check (
-  (
-    (select private.has_any_role(array['admin']))
-    or (
-      (select private.has_any_role(array['treasurer']))
-      and created_by = (select auth.uid())
-    )
+  (select private.has_any_role(array['admin']))
+  or (
+    (select private.has_any_role(array['treasurer']))
+    and created_by = (select auth.uid())
   )
 );
 
--- Audit perubahan otomatis. Tabel audit tidak menerima insert/update/delete langsung dari client.
+-- Log audit hanya dapat dibaca Admin dan Bendahara.
 create table if not exists public.cash_transaction_audit (
   id bigint generated always as identity primary key,
   transaction_id uuid not null references public.cash_transactions(id) on delete restrict,
@@ -125,6 +124,7 @@ create policy "Admin bendahara membaca audit buku kas"
 on public.cash_transaction_audit for select to authenticated
 using ((select private.has_any_role(array['admin', 'treasurer'])));
 
+-- Lindungi identitas transaksi, larang pembatalan oleh Bendahara, dan jadikan bukti arsip immutable.
 create or replace function public.guard_cash_transaction()
 returns trigger
 language plpgsql
@@ -140,6 +140,12 @@ begin
     new.void_reason := null;
     new.voided_by := null;
     new.voided_at := null;
+    if new.receipt_path is not null then
+      if split_part(new.receipt_path, '/', 1) <> (select auth.uid())::text
+         or split_part(new.receipt_path, '/', 2) <> new.id::text then
+        raise exception 'Jalur bukti transaksi tidak sesuai dengan pengguna dan transaksi.';
+      end if;
+    end if;
     return new;
   end if;
 
@@ -149,6 +155,19 @@ begin
 
   if new.id is distinct from old.id or new.created_by is distinct from old.created_by then
     raise exception 'Identitas transaksi dan pembuat tidak dapat diubah.';
+  end if;
+
+  if row(new.receipt_path, new.receipt_name, new.receipt_mime, new.receipt_size)
+     is distinct from row(old.receipt_path, old.receipt_name, old.receipt_mime, old.receipt_size) then
+    if old.receipt_path is not null then
+      raise exception 'Bukti transaksi yang sudah terpasang tidak dapat diganti atau dihapus.';
+    end if;
+    if new.receipt_path is not null then
+      if split_part(new.receipt_path, '/', 1) <> (select auth.uid())::text
+         or split_part(new.receipt_path, '/', 2) <> new.id::text then
+        raise exception 'Jalur bukti transaksi tidak sesuai dengan pengguna dan transaksi.';
+      end if;
+    end if;
   end if;
 
   if new.status = 'voided' then
@@ -172,6 +191,7 @@ end;
 $$;
 revoke all on function public.guard_cash_transaction() from public, anon, authenticated;
 
+-- SECURITY DEFINER diperlukan agar audit tetap tercatat tanpa memberi hak INSERT ke browser.
 create or replace function public.audit_cash_transaction()
 returns trigger
 language plpgsql
@@ -189,14 +209,13 @@ begin
 
   insert into public.cash_transaction_audit
     (transaction_id, action, actor_user_id, before_data, after_data)
-  values
-    (
-      new.id,
-      case when old.status = 'posted' and new.status = 'voided' then 'VOID' else 'UPDATE' end,
-      (select auth.uid()),
-      to_jsonb(old),
-      to_jsonb(new)
-    );
+  values (
+    new.id,
+    case when old.status = 'posted' and new.status = 'voided' then 'VOID' else 'UPDATE' end,
+    (select auth.uid()),
+    to_jsonb(old),
+    to_jsonb(new)
+  );
   return new;
 end;
 $$;
@@ -217,7 +236,7 @@ create trigger cash_transactions_set_updated_at
 before update on public.cash_transactions
 for each row execute function public.set_updated_at();
 
--- Bucket privat untuk bukti transaksi.
+-- Bukti kas dibatasi PDF dan gambar. Bucket tetap privat.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'cash-transaction-receipts',
@@ -233,7 +252,7 @@ set public = false,
 
 drop policy if exists "Admin bendahara membaca bukti kas" on storage.objects;
 drop policy if exists "Admin bendahara mengunggah bukti kas miliknya" on storage.objects;
-drop policy if exists "Admin menghapus bukti kas" on storage.objects;
+drop policy if exists "Admin bendahara menghapus bukti kas belum terhubung" on storage.objects;
 
 create policy "Admin bendahara membaca bukti kas"
 on storage.objects for select to authenticated
@@ -250,7 +269,22 @@ with check (
   and (select private.has_any_role(array['admin', 'treasurer']))
 );
 
--- Tidak ada policy UPDATE/DELETE Storage. Bukti transaksi diperlakukan sebagai arsip.
--- File baru menggunakan path unik, sehingga tidak menimpa bukti lama.
+-- File yang sudah terhubung ke transaksi tidak dapat dihapus lewat API aplikasi.
+-- Admin dapat membersihkan orphan dari semua folder; Bendahara hanya orphan miliknya.
+create policy "Admin bendahara menghapus bukti kas belum terhubung"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'cash-transaction-receipts'
+  and (select private.has_any_role(array['admin', 'treasurer']))
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or (select private.has_any_role(array['admin']))
+  )
+  and not exists (
+    select 1
+    from public.cash_transactions tx
+    where tx.receipt_path = storage.objects.name
+  )
+);
 
 commit;
