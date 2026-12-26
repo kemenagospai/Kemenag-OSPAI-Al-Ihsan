@@ -1,16 +1,210 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Catatan pembahasan, keputusan, peserta, dan tindak lanjut rapat Kemenag OSPAI."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#123f32"><title>Notulensi Rapat | Kemenag OSPAI</title>
-<link rel="stylesheet" href="./assets/css/style.css">
-  <link rel="stylesheet" href="./assets/css/responsive-refinement.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./assets/js/supabase-config.js"></script><script src="./assets/js/supabase-client.js"></script>
-<script src="./assets/js/auth-guard.js" defer></script><script src="./assets/js/site-nav.js" defer></script>  <link rel="icon" type="image/png" href="./assets/images/logo-kemenag-ospai.png">
-</head><body data-protected="true"><a class="skip-link" href="#main-content">Lewati ke konten utama</a><div class="topbar"><div class="container topbar-inner"><span>Organisasi Santri Pondok Pesantren Al-Ihsan</span><span><i class="live-dot"></i> Pusat Informasi Kementerian Keagamaan</span></div></div>
-<header class="site-header"><div class="container header-inner">
-<a class="brand" href="home.html"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span></a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Buka navigasi"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="main-navigation" aria-label="Navigasi utama">
-<a class="nav-link " href="home.html">Beranda</a>
-<div class="nav-group"><button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="profil-submenu">Profil <span>⌄</span></button><div class="dropdown-menu" id="profil-submenu"><a href="profil.html">Profil Divisi</a><a href="sejarah.html">Sejarah</a><a href="visi-misi.html">Visi dan Misi</a><a href="anggota.html">Anggota Divisi</a></div></div>
-<div class="nav-group"><button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="agenda-nav-submenu">Agenda Kegiatan <span>⌄</span></button><div class="dropdown-menu agenda-dropdown" id="agenda-nav-submenu"><a href="agenda.html">Kalender dan seluruh agenda</a><a href="agenda-detail.html?id=haul">Haul</a><a href="agenda-detail.html?id=nisfu-syaban">Nisfu Syaban</a><a href="agenda-detail.html?id=milad-isra-miraj">Malam Puncak Milad dan Isra Mi'raj</a><a href="berlian.html">BERLIAN</a><a href="agenda-detail.html?id=ziarah-kubro">Ziarah Kubro</a><a href="agenda-detail.html?id=istighosah">Istighosah</a></div></div>
-<a class="nav-link active" href="notulensi.html">Notulensi</a><a class="nav-link " href="uang-kas.html">Uang Kas</a><a class="nav-link " href="dokumentasi.html">Dokumentasi</a><a class="nav-link " href="arsip.html">Arsip</a>
-<a class="nav-admin" href="admin.html">Dashboard Admin ↗</a><button class="nav-logout" type="button" data-logout>Keluar</button></nav></div></header><main id="main-content"><section class="page-hero"><div class="container"><span class="kicker light">CATATAN RAPAT</span><h1>Notulensi <em>Rapat.</em></h1><p>Catatan pembahasan, keputusan, peserta, dan tindak lanjut rapat Kemenag OSPAI.</p></div></section><section class="page-content"><div class="container"><article class="content-card"><div class="notice"><strong>Modul sedang disiapkan.</strong><p>Modul notulensi akan menyediakan tambah, edit, pencarian, dan arsip rapat. Tabel database serta kebijakan akses akan ditambahkan pada fase administrasi berikutnya.</p></div></article></div></section></main><footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="home.html"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span></a><p>Pusat informasi dan administrasi Divisi Kementerian Keagamaan OSPAI.</p><a href="#top" class="back-top">Kembali ke atas ↑</a></div><div class="container footer-bottom">© <span data-current-year>2026</span> Kemenag OSPAI Al-Ihsan</div></footer><div class="toast" id="site-toast" role="status" aria-live="polite"></div></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catatan pembahasan, keputusan, peserta, dan tindak lanjut rapat Kemenag OSPAI.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123f32">
+  <title>Notulensi Rapat | Kemenag OSPAI</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/responsive-refinement.css">
+  <link rel="stylesheet" href="./assets/css/notulensi.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabase-config.js"></script>
+  <script src="./assets/js/supabase-client.js"></script>
+  <script src="./assets/js/auth-guard.js" defer></script>
+  <script src="./assets/js/site-nav.js" defer></script>
+  <script src="./assets/js/notulensi.js" defer></script>
+  <link rel="icon" type="image/png" href="./assets/images/logo-kemenag-ospai.png">
+</head>
+<body data-protected="true">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Organisasi Santri Pondok Pesantren Al-Ihsan</span>
+      <span><i class="live-dot"></i> Pusat Informasi Kementerian Keagamaan</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html">
+        <span class="brand-mark">K<span>+</span></span>
+        <span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Buka navigasi"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Navigasi utama">
+        <a class="nav-link" href="home.html">Beranda</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="profil-submenu">Profil <span>⌄</span></button>
+          <div class="dropdown-menu" id="profil-submenu">
+            <a href="profil.html">Profil Divisi</a><a href="sejarah.html">Sejarah</a><a href="visi-misi.html">Visi dan Misi</a><a href="anggota.html">Anggota Divisi</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="agenda-nav-submenu">Agenda Kegiatan <span>⌄</span></button>
+          <div class="dropdown-menu agenda-dropdown" id="agenda-nav-submenu">
+            <a href="agenda.html">Kalender dan seluruh agenda</a><a href="agenda-detail.html?id=haul">Haul</a><a href="agenda-detail.html?id=nisfu-syaban">Nisfu Syaban</a><a href="agenda-detail.html?id=milad-isra-miraj">Malam Puncak Milad dan Isra Mi'raj</a><a href="berlian.html">BERLIAN</a><a href="agenda-detail.html?id=ziarah-kubro">Ziarah Kubro</a><a href="agenda-detail.html?id=istighosah">Istighosah</a>
+          </div>
+        </div>
+        <a class="nav-link active" href="notulensi.html" aria-current="page">Notulensi</a>
+        <a class="nav-link" href="uang-kas.html">Uang Kas</a>
+        <a class="nav-link" href="dokumentasi.html">Dokumentasi</a>
+        <a class="nav-link" href="arsip.html">Arsip</a>
+        <a class="nav-admin" href="admin.html">Dashboard Admin ↗</a>
+        <button class="nav-logout" type="button" data-logout>Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker light">CATATAN RAPAT</span>
+        <h1>Notulensi <em>Rapat.</em></h1>
+        <p>Catatan pembahasan, keputusan, peserta, dan tindak lanjut rapat Kemenag OSPAI.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container minutes-app" id="minutes-app">
+        <div class="minutes-overview">
+          <div>
+            <span class="kicker">PUSAT ADMINISTRASI RAPAT</span>
+            <h2>Dokumen dan keputusan rapat.</h2>
+            <p>Kelola catatan rapat dan simpan lampiran secara privat di penyimpanan organisasi.</p>
+          </div>
+          <div class="minutes-stats" aria-label="Ringkasan notulensi">
+            <div class="minutes-stat"><small>Notulensi aktif</small><strong id="minutes-active-count">0</strong></div>
+            <div class="minutes-stat"><small>Dalam arsip</small><strong id="minutes-archived-count">0</strong></div>
+          </div>
+        </div>
+
+        <div class="minutes-readonly-note" id="minutes-readonly-note" hidden>
+          Akun Bendahara memiliki akses baca dan unduh lampiran. Penambahan, perubahan, dan pengarsipan notulensi dilakukan oleh Admin atau Editor.
+        </div>
+
+        <div class="minutes-toolbar" aria-label="Pencarian dan filter notulensi">
+          <label class="minutes-search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input class="minutes-search" id="minutes-search" type="search" placeholder="Cari judul, peserta, keputusan, atau isi rapat…" autocomplete="off" aria-label="Cari notulensi">
+          </label>
+          <select class="minutes-filter" id="minutes-filter" aria-label="Filter status notulensi">
+            <option value="active">Notulensi aktif</option>
+            <option value="archived">Arsip rapat</option>
+            <option value="all">Semua notulensi</option>
+          </select>
+          <button class="button primary" id="add-minute" type="button" hidden>+ Tambah Notulensi</button>
+        </div>
+
+        <div class="minutes-count-line">
+          <span id="minutes-count" aria-live="polite">Memuat data…</span>
+          <span>Data tersimpan di Supabase</span>
+        </div>
+        <div class="minutes-empty" id="minutes-loading" role="status">Memuat notulensi rapat…</div>
+        <div class="minutes-list" id="minutes-list" aria-live="polite"></div>
+        <div class="minutes-empty" id="minutes-empty" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="minutes-dialog" id="minutes-dialog" aria-labelledby="minutes-dialog-title">
+    <form class="minutes-form" id="minutes-form">
+      <div class="minutes-dialog-head">
+        <div>
+          <span class="kicker">FORMULIR ADMINISTRASI</span>
+          <h2 id="minutes-dialog-title">Tambah Notulensi Rapat</h2>
+        </div>
+        <button class="minutes-close" id="minutes-close" type="button" aria-label="Tutup formulir">×</button>
+      </div>
+      <input type="hidden" id="minutes-id" name="id">
+
+      <section class="minutes-form-section">
+        <h3>Informasi Rapat</h3>
+        <div class="minutes-form-grid">
+          <div class="minutes-field minutes-span-2">
+            <label for="minutes-title">Judul rapat *</label>
+            <input id="minutes-title" name="title" type="text" maxlength="160" minlength="3" placeholder="Contoh: Rapat Evaluasi Program Kerja" required>
+          </div>
+          <div class="minutes-field">
+            <label for="minutes-date">Tanggal rapat *</label>
+            <input id="minutes-date" name="meeting_date" type="date" required>
+          </div>
+          <div class="minutes-field">
+            <label for="minutes-time">Waktu rapat</label>
+            <input id="minutes-time" name="meeting_time" type="time">
+          </div>
+          <div class="minutes-field">
+            <label for="minutes-location">Tempat rapat</label>
+            <input id="minutes-location" name="location" type="text" maxlength="160" placeholder="Contoh: Aula Pondok Pesantren">
+          </div>
+          <div class="minutes-field">
+            <label for="minutes-chair">Pimpinan rapat</label>
+            <input id="minutes-chair" name="chairperson" type="text" maxlength="120" placeholder="Nama pimpinan rapat">
+          </div>
+          <div class="minutes-field">
+            <label for="minutes-secretary">Notulis</label>
+            <input id="minutes-secretary" name="secretary" type="text" maxlength="120" placeholder="Nama pencatat rapat">
+          </div>
+          <div class="minutes-field minutes-span-2">
+            <label for="minutes-attendees">Peserta rapat</label>
+            <textarea id="minutes-attendees" name="attendees" rows="3" placeholder="Tuliskan nama peserta atau unsur yang hadir."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="minutes-form-section">
+        <h3>Catatan dan Hasil Rapat</h3>
+        <div class="minutes-form-grid">
+          <div class="minutes-field minutes-span-2">
+            <label for="minutes-agenda">Agenda rapat</label>
+            <textarea id="minutes-agenda" name="agenda" rows="3" placeholder="Pokok agenda yang dibahas."></textarea>
+          </div>
+          <div class="minutes-field minutes-span-2">
+            <label for="minutes-discussion">Ringkasan pembahasan</label>
+            <textarea id="minutes-discussion" name="discussion" rows="5" placeholder="Catat jalannya diskusi dan masukan peserta."></textarea>
+          </div>
+          <div class="minutes-field minutes-span-2">
+            <label for="minutes-decisions">Keputusan rapat</label>
+            <textarea id="minutes-decisions" name="decisions" rows="4" placeholder="Tuliskan keputusan yang disepakati."></textarea>
+          </div>
+          <div class="minutes-field minutes-span-2">
+            <label for="minutes-follow-up">Tindak lanjut</label>
+            <textarea id="minutes-follow-up" name="follow_up" rows="4" placeholder="Tuliskan tugas, penanggung jawab, dan target tindak lanjut."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="minutes-form-section">
+        <h3>Lampiran Dokumen</h3>
+        <div class="minutes-field">
+          <label for="minutes-file">Unggah file notulensi atau dokumen pendukung</label>
+          <input id="minutes-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.webp">
+          <p class="minutes-form-help">Format: PDF, Word, Excel, PowerPoint, TXT, JPG, PNG, atau WEBP. Maksimal 20 MB per file. File disimpan privat dan hanya dapat dibuka oleh akun pengurus yang berwenang.</p>
+        </div>
+        <div class="minutes-current-file" id="minutes-current-file" hidden></div>
+        <label class="minutes-remove-file" id="minutes-remove-file-label">
+          <input id="minutes-remove-file" type="checkbox">
+          Hapus lampiran saat ini ketika perubahan disimpan
+        </label>
+      </section>
+
+      <div class="minutes-dialog-actions">
+        <button class="button outline" id="minutes-cancel" type="button">Batal</button>
+        <button class="button primary" id="minutes-save" type="submit">Simpan Notulensi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="home.html"><span class="brand-mark">K<span>+</span></span><span class="brand-copy"><strong>KEMENAG OSPAI</strong><small>Pondok Pesantren Al-Ihsan</small></span></a>
+      <p>Pusat informasi dan administrasi Divisi Kementerian Keagamaan OSPAI.</p>
+      <a href="#main-content" class="back-top">Kembali ke atas ↑</a>
+    </div>
+    <div class="container footer-bottom">© <span data-current-year>2026</span> Kemenag OSPAI Al-Ihsan</div>
+  </footer>
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -118,6 +118,81 @@
     if (error) throw error;
   }
 
+  // Modul Notulensi Rapat. Metadata disimpan di tabel privat, lampiran di bucket Storage privat.
+  async function loadMeetingMinutes() {
+    const { data, error } = await requireClient().from('meeting_minutes')
+      .select('id,title,meeting_date,meeting_time,location,chairperson,secretary,attendees,agenda,discussion,decisions,follow_up,status,attachment_path,attachment_name,attachment_mime,attachment_size,created_by,created_at,updated_at')
+      .order('meeting_date', { ascending: false })
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function insertMeetingMinute(record) {
+    const { data, error } = await requireClient().from('meeting_minutes')
+      .insert(record).select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function updateMeetingMinute(id, record) {
+    const c = requireClient();
+    const { data: userData, error: userError } = await c.auth.getUser();
+    if (userError) throw userError;
+    const { data, error } = await c.from('meeting_minutes')
+      .update({ ...record, updated_by: userData.user?.id || null })
+      .eq('id', id).select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function setMeetingMinuteStatus(id, status) {
+    if (!['active', 'archived'].includes(status)) throw new Error('Status arsip tidak valid.');
+    return updateMeetingMinute(id, { status });
+  }
+
+  async function deleteMeetingMinute(id) {
+    const { data, error } = await requireClient().from('meeting_minutes')
+      .delete().eq('id', id).select('id').single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function uploadMeetingMinuteFile(recordId, file, contentType) {
+    const c = requireClient();
+    const { data: userData, error: userError } = await c.auth.getUser();
+    if (userError) throw userError;
+    if (!userData.user?.id) throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
+    const safeName = String(file?.name || 'lampiran').normalize('NFKC')
+      .replace(/[\\/]/g, '-')
+      .replace(/[^\p{L}\p{N}._-]+/gu, '-')
+      .replace(/-+/g, '-')
+      .replace(/^[-.]+|[-.]+$/g, '')
+      .slice(0, 100) || 'lampiran';
+    const path = `${userData.user.id}/${recordId}/${Date.now()}-${safeName}`;
+    const { error } = await c.storage.from('meeting-minutes').upload(path, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: contentType || file.type || 'application/octet-stream'
+    });
+    if (error) throw error;
+    return path;
+  }
+
+  async function removeMeetingMinuteFile(path) {
+    if (!path) return;
+    const { error } = await requireClient().storage.from('meeting-minutes').remove([path]);
+    if (error) throw error;
+  }
+
+  async function createMeetingMinuteFileUrl(path) {
+    if (!path) throw new Error('Lampiran tidak tersedia.');
+    const { data, error } = await requireClient().storage.from('meeting-minutes').createSignedUrl(path, 300);
+    if (error) throw error;
+    if (!data?.signedUrl) throw new Error('Tautan unduhan sementara tidak berhasil dibuat.');
+    return data.signedUrl;
+  }
+
   async function migrateLegacyLocalData() {
     const c = requireClient();
     const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } };
@@ -152,6 +227,8 @@
   window.KOSPAIBackend = {
     configured, settingsPresent, client, getSessionProfile, loadProfile, signIn, signOut,
     loadEvents, insertEvent, deleteEvent, loadTarawihSchedules, saveTarawihSchedules,
+    loadMeetingMinutes, insertMeetingMinute, updateMeetingMinute, setMeetingMinuteStatus,
+    deleteMeetingMinute, uploadMeetingMinuteFile, removeMeetingMinuteFile, createMeetingMinuteFileUrl,
     migrateLegacyLocalData
   };
 })();

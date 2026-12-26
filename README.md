@@ -42,11 +42,30 @@ GitHub Pages menerbitkan file statis dari branch dan folder yang dipilih. Link d
 - `profil.html`, `visi-misi.html`, `anggota.html` — halaman profil terpisah.
 - `agenda.html`, `agenda-detail.html` — kalender dan detail agenda.
 - `berlian.html` — 22 slot jadwal imam 10 Februari–3 Maret 2027 dan area E-Sertifikat.
-- `notulensi.html`, `uang-kas.html`, `dokumentasi.html`, `arsip.html` — halaman modul terpisah; CRUD/upload permanen modul tersebut belum dikembangkan.
+- `notulensi.html` — modul Notulensi Rapat dengan tambah, edit, pencarian, arsip, dan lampiran privat melalui Supabase Storage (V1.5 tahap pertama).
+- `uang-kas.html`, `dokumentasi.html`, `arsip.html` — halaman modul terpisah yang masih menunggu tahap pengembangan masing-masing.
 - `admin.html` — dashboard ringkas pengurus.
 - `assets/js/` — Supabase client, auth guard, login, navigasi, halaman, dashboard.
 - `assets/images/pondok-al-ihsan.webp` — foto pesantren opsional; salin foto dari versi sebelumnya ke lokasi ini jika ingin menampilkannya pada halaman login.
 - `supabase/` — migration, diagnostik, dan template profil admin.
+
+
+## Notulensi Rapat V1.5 — instalasi tahap pertama
+
+Sebelum halaman Notulensi dipublikasikan, jalankan SQL berikut pada Supabase Dashboard → SQL Editor:
+
+`supabase/migrations/003_meeting_minutes.sql`
+
+Migration ini membuat tabel `public.meeting_minutes`, mengaktifkan Row Level Security (RLS), dan membuat bucket privat `meeting-minutes` dengan batas 20 MB per file. Setelah migration berhasil, jalankan pemeriksaan baca-saja `supabase/diagnostics/check_meeting_minutes.sql`.
+
+Hak akses modul:
+- Admin dan Editor: tambah, ubah, arsip/pulihkan, hapus notulensi, serta unggah lampiran.
+- Bendahara: baca notulensi dan membuka lampiran; tidak dapat mengubah data.
+- Lampiran tidak memiliki URL publik. Aplikasi membuat signed URL sementara selama 5 menit setelah pengurus yang berhak meminta file.
+
+Format lampiran yang didukung: PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, TXT, JPG/JPEG, PNG, dan WEBP. Batas ukuran satu file adalah 20 MB.
+
+Jika migration belum dijalankan, halaman akan menampilkan pesan bahwa tabel/bucket belum siap. Jangan mengubah `assets/js/supabase-config.js` ketika menerapkan patch ini; pertahankan Project URL, publishable key, dan alias login yang sudah digunakan.
 
 ## Keamanan
 - Publishable key memang digunakan pada browser; aktifkan RLS dan pertahankan privilege minimum.
@@ -57,7 +76,7 @@ GitHub Pages menerbitkan file statis dari branch dan folder yang dipilih. Link d
 
 ## Batasan V1.2.3
 - Form tambah agenda dan penyimpanan jadwal imam aktif setelah role admin/editor terbaca dan Supabase terhubung.
-- Modul Notulensi, Kas, Dokumentasi, Arsip dan upload E-Sertifikat masih kerangka halaman untuk V1.3.
+- Notulensi Rapat telah dikembangkan pada V1.5 tahap pertama; penerapan database tetap memerlukan migration 003. Modul Kas, Dokumentasi, dan Arsip masih menunggu tahap pengembangan masing-masing. Upload E-Sertifikat belum termasuk pada tahap ini.
 - Belum ada verifikasi email reset-password UI, manajemen pengguna, atau pendaftaran publik.
 - Foto pesantren perlu ditempatkan di `assets/images/pondok-al-ihsan.webp` jika ingin digunakan kembali sebagai gambar banner. Paket ini menyediakan layout yang tetap utuh tanpa bergantung pada foto.
 
